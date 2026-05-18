@@ -1,0 +1,427 @@
+/* =================== 全局 =================== */
+QMainWindow {
+  background-color: #0b0f14;
+}
+
+QWidget {
+  color: #e6eef9;
+  font-family: "Microsoft YaHei", "SimHei", "Arial", sans-serif;
+  font-size: 16px;  /* 使用px单位，在不同分辨率下更稳定 */
+}
+
+QFrame, QGroupBox {
+  background-color: #0f171e;
+  border: 1px solid #243140;
+  border-radius: 8px;
+}
+
+QGroupBox { margin-top: 40px; }
+
+QGroupBox::title {
+  subcontrol-origin: margin;
+  subcontrol-position: top left;
+  left: 10px;
+  padding: 0 6px;
+  color: #cfe3f3;
+}
+
+/* =================== 顶部栏 =================== */
+#topBar {
+  background-color: #0f171e;
+  border: 1px solid #243140;
+}
+
+#lblAppTitle {
+  color: #9fd8ff;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+#btnPower {
+  min-width: 40px; min-height: 40px;
+  max-width: 40px; max-height: 40px;
+  border-radius: 20px;
+  border: 2px solid #6b7682;
+  background: #101418;
+  color: #c3ccd5;
+  font-weight: 700;
+
+    text: "";
+    icon: url(:/icon/icons/power_off.png);
+    icon-size: 32px 32px;
+}
+
+#btnPower:hover {
+  background: #151d23; /* Slightly lighter for hover */
+  border: 2px solid #7a8591;
+}
+
+#btnPower:pressed {
+  background: #0c1115; /* Slightly darker for pressed */
+  border: 2px solid #5a6571;
+}
+
+#btnPower:checked {
+  border-color: #3bdc84;
+  background: #0d1b14;
+  color: #ebfff3;
+
+    icon: url(:/icon/icons/power_on.png);
+    icon-size: 24px 24px;
+}
+
+#btnPower:checked:hover {
+  background: #12271d; /* Slightly lighter for checked hover */
+  border-color: #4ae994;
+}
+
+#btnPower:checked:pressed {
+  background: #09140f; /* Slightly darker for checked pressed */
+  border-color: #2ec373;
+}
+
+/* =================== 状态标签 =================== */
+QLabel#visionCommStatusLabel, QLabel#robotCommStatusLabel, QLabel#cameraCommStatusLabel, QLabel#grinderCommStatusLabel, QLabel#forceControlCommStatusLabel, QLabel#cameraStandCommStatusLabel {
+  background: #15202b;
+  color: #a5b6c8;
+  border: 1px solid #243140;
+  border-radius: 12px;
+  padding: 2px 8px;
+}
+
+QLabel[role="title"] {
+  color: #b9c7d6;
+  font-weight: 600;
+}
+
+/* =================== 通用按钮 =================== */
+QPushButton {
+  background-color: #2b3a4a;
+  color: #e9f6ff;
+  border: 1px solid #243140;
+  border-radius: 8px;
+  padding: 8px 12px;
+  /* Keep buttons compact by default; use per-button overrides for large CTA buttons */
+  font-size: 16px;
+}
+
+QPushButton:hover {
+  background-color: #324556;
+}
+
+QPushButton:pressed {
+  background-color: #283746;
+}
+
+QPushButton:!enabled {
+  background-color: #1a1f28;
+  color: #6b7682;
+  border: 1px solid #2a2f38;
+  opacity: 0.6;
+}
+
+/* =================== 启动按钮（绿色） =================== */
+QPushButton#btnStartGrind {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+    stop:0 #35f28f, stop:1 #17b86a);
+  color: #0e1a14;
+  border: 1px solid #1e6b48;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+QPushButton#btnStartGrind:hover {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+    stop:0 #3ff29f, stop:1 #1fc87a);
+}
+
+QPushButton#btnStartGrind:pressed {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+    stop:0 #2cd67c, stop:1 #13a55f);
+}
+
+/* 🧊 禁用状态更明显的置灰效果 */
+QPushButton#btnStartGrind:!enabled {
+  background: #3a3a3a;            /* 深灰背景 */
+  color: #808080;                 /* 灰白文字 */
+  border: 1px solid #4a4a4a;      /* 浅灰边框 */
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* =================== 进度条 =================== */
+QProgressBar {
+  background-color: #1d2a36;
+  border: 1px solid #243140;
+  border-radius: 9px;
+  height: 18px;
+}
+
+QProgressBar::chunk {
+  background-color: #34d084;
+  border-radius: 9px;
+}
+
+/* =================== 输入框、下拉框、表格 =================== */
+QLineEdit, QDateEdit, QPlainTextEdit, QTableWidget, QComboBox, QSpinBox {
+  background-color: #101820;
+  border: 1px solid #233141;
+  border-radius: 6px;
+  selection-background-color: #2b3a4a;
+  color: #dfe8f0;
+  font-size: 16px;
+}
+
+/* =================== 表格行条纹 =================== */
+QTableWidget {
+  alternate-background-color: #141e26;
+  gridline-color: #233141;
+  selection-background-color: #2b3a4a;
+  selection-color: #ffffff;
+}
+
+/* =================== 日志框 QTextEdit =================== */
+QTextEdit {
+  background-color: #0f1a22;           /* 比主背景亮一点，增强对比 */
+  color: #e8f1ff;                      /* 明亮白蓝文字 */
+  border: 1px solid #243140;
+  border-radius: 6px;
+  font-family: "Consolas", "Courier New", monospace;  /* 更适合日志 */
+  font-size: 16px;
+  selection-background-color: #2e465c;
+  selection-color: #ffffff;
+  padding: 6px;
+}
+
+/* 滚动条样式 */
+QScrollBar:vertical {
+  background: #0b1015;
+  width: 12px;
+  margin: 0px;
+  border-radius: 6px;
+}
+QScrollBar::handle:vertical {
+  background: #2b3a4a;
+  border-radius: 6px;
+  min-height: 20px;
+}
+QScrollBar::handle:vertical:hover {
+  background: #3a4b5c;
+}
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+  background: none;
+  border: none;
+}
+
+/* =================== ScrollArea =================== */
+/* Settings 页“牵引电机与旋转电机配置”在 QScrollArea 内；未显式设置时 viewport 会走系统默认浅色底，
+   配合全局浅色文字会出现“发白/一片白”的观感。这里把该 ScrollArea 与 viewport 统一到暗色主题。 */
+QScrollArea#scrollArea_materialCart {
+  background-color: #0f171e;
+  border: 1px solid #243140;
+  border-radius: 8px;
+}
+
+QScrollArea#scrollArea_materialCart > QWidget > QWidget {
+  background-color: #0f171e; /* viewport */
+}
+
+QWidget#scrollAreaWidgetContents_materialCart {
+  background-color: transparent; /* let viewport show through */
+}
+
+/* =================== 标签页 =================== */
+QTabWidget::pane {
+  border: 1px solid #243140;
+  background: #0f171e;
+  border-radius: 8px;
+}
+
+QTabBar::tab {
+  background: #16202a;
+  color: #94a6bb;
+  border: 1px solid #243140;
+  border-bottom-color: transparent;
+  padding: 8px 16px;
+  min-width: 100px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  font-size: 16px;
+}
+
+QTabBar::tab:selected {
+  background: #1f2b38;
+  color: #e6eef9;
+  border-bottom-color: #1f2b38;
+}
+
+QTabBar::tab:hover {
+  background: #1c2733;
+}
+
+/* =================== DoubleSpinBox =================== */
+QDoubleSpinBox {
+  background-color: #101820;
+  border: 1px solid #233141;
+  border-radius: 6px;
+  padding: 4px 24px 4px 8px; /* Space for arrows */
+  color: #dfe8f0;
+  min-width: 80px;
+}
+
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
+  subcontrol-origin: border;
+  subcontrol-position: top right; /* Position at top right for up, bottom for down */
+  width: 20px;
+  border-left: 1px solid #233141;
+  background: #16202a;
+}
+
+QDoubleSpinBox::up-button {
+  subcontrol-position: top right;
+  border-top-right-radius: 6px;
+}
+
+QDoubleSpinBox::down-button {
+  subcontrol-position: bottom right;
+  border-bottom-right-radius: 6px;
+}
+
+QDoubleSpinBox::up-arrow, QDoubleSpinBox::down-arrow {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+}
+
+QDoubleSpinBox::up-button:hover, QDoubleSpinBox::down-button:hover {
+  background: #1c2733;
+}
+
+QDoubleSpinBox::up-button:pressed, QDoubleSpinBox::down-button:pressed {
+  background: #141e26;
+}
+
+/* =================== 表头 =================== */
+QHeaderView::section {
+  background-color: #101820;
+  color: #a8b6c7;
+  padding: 6px;
+  border: 1px solid #233141;
+}
+
+/* =================== OpenGL 渲染区 =================== */
+QOpenGLWidget {
+  background-color: #0c1217;
+  border: 1px solid #2a3948;
+  border-radius: 8px;
+}
+
+/* =================== QMessageBox =================== */
+QMessageBox {
+  background-color: #0f171e;
+  color: #e6eef9;
+}
+
+QMessageBox QLabel {
+  background-color: transparent;
+  color: #e6eef9;
+  border: none;
+  padding: 10px;
+}
+
+QMessageBox QPushButton {
+  background-color: #2b3a4a;
+  color: #e9f6ff;
+  border: 1px solid #243140;
+  border-radius: 6px;
+  padding: 8px 20px;
+  min-width: 80px;
+  font-size: 16px;
+}
+
+QMessageBox QPushButton:hover {
+  background-color: #324556;
+}
+
+QMessageBox QPushButton:pressed {
+  background-color: #283746;
+}
+
+QMessageBox QPushButton:!enabled {
+  background-color: #1a1f28;
+  color: #6b7682;
+  border: 1px solid #2a2f38;
+  opacity: 0.6;
+}
+
+/* =================== QDialog =================== */
+QDialog {
+  background-color: #0f171e;
+  border: 1px solid #243140;
+  border-radius: 8px;
+}
+
+/* =================== Custom Button: autoBtn =================== */
+#autoBtn {
+  border-radius: 32px;
+  border: none;
+  background: transparent;
+  padding: 0px; /* No padding for icon-only button */
+}
+
+#autoBtn:hover {
+  background: rgba(255, 255, 255, 0.05); /* Slight hover effect */
+}
+
+#autoBtn:pressed {
+  background: rgba(0, 0, 0, 0.1); /* Pressed effect */
+}
+
+/* =================== 主页面右上角按钮 =================== */
+#PersonalInfoBtn, #calibrationBtn, #logBtn, #settingBtn, #historyBtn {
+  min-width: 64px;
+  min-height: 64px;
+  max-width: 64px;
+  max-height: 64px;
+  border-radius: 8px;
+  padding: 0px;
+}
+
+#PersonalInfoBtn:hover, #calibrationBtn:hover, #logBtn:hover, #settingBtn:hover, #historyBtn:hover {
+  background-color: #324556;
+}
+
+#PersonalInfoBtn:pressed, #calibrationBtn:pressed, #logBtn:pressed, #settingBtn:pressed, #historyBtn:pressed {
+  background-color: #283746;
+}
+
+/* 标定按钮警告状态（圆盘检测发现需要标定时） */
+#calibrationBtn[warning="true"] {
+  background-color: #ff4c4c;
+  border: 2px solid #ffb3b3;
+}
+
+/* =================== QSplitter 可拖拉分隔条 =================== */
+QSplitter::handle {
+  background: #243140;
+  border-radius: 4px;
+}
+
+QSplitter::handle:horizontal {
+  width: 8px;
+  margin: 0px 2px;
+}
+
+QSplitter::handle:vertical {
+  height: 8px;
+  margin: 2px 0px;
+}
+
+QSplitter::handle:hover {
+  background: #3a4b5c;
+}
+
+QSplitter::handle:pressed {
+  background: #4a5b6c;
+}

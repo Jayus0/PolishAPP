@@ -1,0 +1,33 @@
+<RCC>
+    <qresource prefix="/">
+        <file>style.qss</file>
+    </qresource>
+    <qresource prefix="/icon">
+        <file>icons/icon_calib.svg</file>
+        <file>icons/icon_camera.svg</file>
+        <file>icons/icon_dot_green.svg</file>
+        <file>icons/icon_dot_grey.svg</file>
+        <file>icons/icon_select.svg</file>
+        <file>icons/icon_warn_red.svg</file>
+        <file>icons/logo.ico</file>
+        <file>icons/power_off.png</file>
+        <file>icons/power_on.png</file>
+        <file>icons/robot_run.png</file>
+        <file>icons/robot_stop.png</file>
+        <file>icons/personal.png</file>
+        <file>icons/11.png</file>
+        <file>icons/waiting_loader.gif</file>
+        <file>icons/back.png</file>
+        <file>icons/calibration.png</file>
+        <file>icons/history.png</file>
+        <file>icons/log.png</file>
+        <file>icons/setting.png</file>
+        <file>icons/down_green.png</file>
+        <file>icons/down_grey.png</file>
+        <file>icons/auto.png</file>
+        <file>icons/auto_grey.png</file>
+        <file>icons/calib_tip1.png</file>
+        <file>icons/calib_tip2.png</file>
+        <file>icons/tip3.png</file>
+    </qresource>
+</RCC>
