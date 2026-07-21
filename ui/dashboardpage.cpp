@@ -345,15 +345,6 @@ void DashboardPage::initWidget()
     // ui->testBtn->hide();
     // on_autoBtn_clicked();
 
-#if !VERSION_2_6_2
-    ui->separatorChangeControl->hide();
-    ui->labelChangeControl->hide();
-    ui->btnReleaseDiskClamp->hide();
-    ui->btnClampDiskClamp->hide();
-    ui->btnReleaseGrinderClamp->hide();
-    ui->btnClampGrinderClamp->hide();
-#endif
-
     // Initialize waiting animation
     waitingLabel = new QLabel(this);  // Parent to this (whole page)
     waitingLabel->setAlignment(Qt::AlignCenter);
@@ -541,13 +532,6 @@ void DashboardPage::updateButtonStates(bool allOk)
 {
     // 如果电源关闭，所有按钮置灰
     if (!allOk) {
-#if VERSION_2_6_3
-        // 解锁状态下，设备异常不影响流程按钮，维持解锁并直接返回
-        if (m_forceFlowUnlocked) {
-            allBtnEnable(true);
-            return;
-        }
-#endif
         ui->btnWarmup->setEnabled(false);
         ui->btnCapture->setEnabled(false);
         ui->btnSelectRegion->setEnabled(false);
@@ -628,32 +612,16 @@ void DashboardPage::burningOverSlot(const bool& flag)
         }
     } else {
         // 手动模式下的原有逻辑
-#if VERSION_2_6_3
-        if (!m_forceFlowUnlocked) {
-#endif
+        clearDisplayedFile();
+        if (flag) {
+            emit captureSig(TakePhotoType::OVERTAKE);
+            takeType = TakePhotoType::OVERTAKE;
             clearDisplayedFile();
-            if (flag) {
-                emit captureSig(TakePhotoType::OVERTAKE);
-                takeType = TakePhotoType::OVERTAKE;
-                clearDisplayedFile();
-            } else {
-                currentMaunalFlowStage = FlowStage::SELECT_REGION_DONE;
-                QMessageBox::critical(this, "错误","打磨失败，请重试");
-                currentMaunalFlowStage = FlowStage::IDLE;
-            }
-#if VERSION_2_6_3
         } else {
-            // 解锁状态：保留 mesh 和图片，但仍触发重拍
-            if (flag) {
-                emit captureSig(TakePhotoType::OVERTAKE);
-                takeType = TakePhotoType::OVERTAKE;
-            } else {
-                currentMaunalFlowStage = FlowStage::SELECT_REGION_DONE;
-                QMessageBox::critical(this, "错误","打磨失败，请重试");
-                currentMaunalFlowStage = FlowStage::IDLE;
-            }
+            currentMaunalFlowStage = FlowStage::SELECT_REGION_DONE;
+            QMessageBox::critical(this, "错误","打磨失败，请重试");
+            currentMaunalFlowStage = FlowStage::IDLE;
         }
-#endif
     }
 
     processManage();
@@ -740,24 +708,6 @@ void DashboardPage::on_btnClearSelection_clicked()
 
     snapshotCurrentButtonStates();
 }
-
-#if VERSION_2_6_3
-void DashboardPage::on_btnUnlockFlow_toggled(bool checked)
-{
-    m_forceFlowUnlocked = checked;
-
-    // 更新按钮样式，给用户明确的视觉反馈
-    ui->btnUnlockFlow->setStyleSheet(
-        checked
-        ? "QPushButton { background-color: #e67e22; color: white; border-radius: 4px; font-weight: bold; }"
-        : ""
-    );
-
-    // 统一走 processManage → getStageConfig，解锁时返回全开配置，否则恢复正常状态机
-    processManage();
-    showInfo(checked ? "流程已解锁：所有步骤均可操作" : "流程锁定恢复：按正常流程操作", InfoLevel::INFO);
-}
-#endif
 
 void DashboardPage::on_btnConfirmSelection_clicked()
 {
@@ -2479,32 +2429,6 @@ void DashboardPage::on_btnOutlet_clicked()
     m_isNew = true;
 }
 
-#if VERSION_2_6_2
-void DashboardPage::on_btnReleaseDiskClamp_clicked()
-{
-    emit sendModbusDigitalOutputSig(1, true);
-    showInfo("发送圆盘夹具释放指令（DO1=true）", InfoLevel::INFO);
-}
-
-void DashboardPage::on_btnClampDiskClamp_clicked()
-{
-    emit sendModbusDigitalOutputSig(1, false);
-    showInfo("发送圆盘夹具夹紧指令（DO1=false）", InfoLevel::INFO);
-}
-
-void DashboardPage::on_btnReleaseGrinderClamp_clicked()
-{
-    emit sendModbusDigitalOutputSig(3, true);
-    showInfo("发送砂轮夹具释放指令（DO3=true）", InfoLevel::INFO);
-}
-
-void DashboardPage::on_btnClampGrinderClamp_clicked()
-{
-    emit sendModbusDigitalOutputSig(3, false);
-    showInfo("发送砂轮夹具夹紧指令（DO3=false）", InfoLevel::INFO);
-}
-#endif
-
 void DashboardPage::on_btnForward_clicked()
 {
     // 从配置文件读取物料小车位置配置
@@ -2636,13 +2560,6 @@ void DashboardPage::resetAutoFlowState()
 // 获取流程阶段对应的UI配置
 StageConfig DashboardPage::getStageConfig(FlowStage stage)
 {
-#if VERSION_2_6_3
-    // 解锁模式：所有流程按钮全部可用，无呼吸效果，标签全绿
-    if (m_forceFlowUnlocked) {
-        return {1,1,1,1,1,1,  0,0,0,0,  1,1,1};
-    }
-#endif
-
     // 配置表：集中管理所有流程阶段的UI状态
     // 格式：{预热, 拍照, 选区, 清除, 确认, 打磨} | {呼吸:预热, 拍照, 选区, 打磨} | {标签1, 2, 3}
     static const QMap<FlowStage, StageConfig> configs = {

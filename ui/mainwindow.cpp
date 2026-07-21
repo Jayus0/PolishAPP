@@ -330,9 +330,6 @@ void MainWindow::connectSignals() {
     connect(dashboard, &DashboardPage::sendCarMotorResetSig, &eiwb, &EiWebSocket::recvCarMotorResetSlot, Qt::QueuedConnection);
     connect(dashboard, &DashboardPage::sendCurrentWorkpieceSig, &eiwb, &EiWebSocket::recvCurrentWorkpieceSlot, Qt::QueuedConnection);
     connect(dashboard, &DashboardPage::sendDiscChangeSig, &eiwb, &EiWebSocket::discChangePub, Qt::QueuedConnection);
-#if VERSION_2_6_2
-    connect(dashboard, &DashboardPage::sendModbusDigitalOutputSig, &eiwb, &EiWebSocket::setModbusDigitalOutput, Qt::QueuedConnection);
-#endif
     connect(this, &MainWindow::sendCalibrationModeSig, &eiwb, &EiWebSocket::calibrationModePub, Qt::QueuedConnection);
     connect(this, &MainWindow::sendHandEyeCalibrationSig, &eiwb, &EiWebSocket::handEyeCalibrationPub, Qt::QueuedConnection);
 
@@ -352,7 +349,6 @@ void MainWindow::connectSignals() {
     connect(settings, &SettingsPage::sendGrindTcpSpeedSig, &eiwb, &EiWebSocket::recvGrindTcpSpeedSlot,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendTravelTcpSpeedSig, &eiwb, &EiWebSocket::recvTravelTcpSpeedSlot,Qt::QueuedConnection);
 #endif
-    connect(settings, &SettingsPage::sendJoint6LimitsSig, &eiwb, &EiWebSocket::recvJoint6LimitsSlot,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendNoetherParamsSig, &eiwb, &EiWebSocket::recvNoetherParamsSlot,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendDescartesParamsSig, &eiwb, &EiWebSocket::recvDescartesParamsSlot,Qt::QueuedConnection);
 

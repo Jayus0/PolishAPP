@@ -1053,57 +1053,8 @@
              </item>
             </layout>
            </widget>
-           <widget class="QWidget" name="tab_limits">
-            <attribute name="title">
-             <string>限位设置</string>
-            </attribute>
-            <layout class="QFormLayout" name="formLayout_limits">
-             <property name="horizontalSpacing">
-              <number>12</number>
-             </property>
-             <property name="verticalSpacing">
-              <number>12</number>
-             </property>
-             <item row="0" column="0">
-              <widget class="QLabel" name="label_joint6Limits">
-               <property name="text">
-                <string>关节6限位设置(°):</string>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="1">
-              <layout class="QHBoxLayout" name="horizontalLayout_joint6Limits">
-               <item>
-                <widget class="QDoubleSpinBox" name="joint6MinPosDSBox"/>
-               </item>
-               <item>
-                <widget class="QDoubleSpinBox" name="joint6MaxPosDSBox"/>
-               </item>
-               <item>
-                <widget class="QPushButton" name="joint6LimitsOKBtn">
-                 <property name="text">
-                  <string>确定</string>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </item>
-             <item row="1" column="1">
-              <spacer name="verticalSpacer_limits">
-               <property name="orientation">
-                <enum>Qt::Vertical</enum>
-               </property>
-               <property name="sizeHint" stdset="0">
-                <size>
-                 <width>20</width>
-                 <height>40</height>
-                </size>
-               </property>
-              </spacer>
-             </item>
-            </layout>
-           </widget>
           </widget>
+
          </item>
         </layout>
        </item>

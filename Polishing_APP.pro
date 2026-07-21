@@ -13,7 +13,6 @@ DEFINES += QT_DEPRECATED_WARNINGS
 
 # 测试/正式版本功能开关：1 = 测试版（开启），0 = 正式版（关闭）
 DEFINES += VERSION_2_6_2=1
-DEFINES += VERSION_2_6_3=1
 
 INCLUDEPATH += ui
 DEPENDPATH += ui

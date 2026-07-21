@@ -108,9 +108,6 @@ signals:
     void requestCalibrationSig();  // 请求标定信号（需要标定时通知主窗口）
     void sendDiscChangeSig(bool flag);  // 换盘信号（true=开始换盘，false=换盘结束）
     void sendDiameterDataSig(double diameter);  // 发送直径数据到机器人端
-#if VERSION_2_6_2
-    void sendModbusDigitalOutputSig(int index, bool value);  // 发送DO输出控制信号
-#endif
 
 public slots:
     void showInfo(const QString& msg, const InfoLevel& level);
@@ -168,9 +165,6 @@ private slots:
     void on_btnCapture_clicked();
     void on_btnSelectRegion_clicked();
     void on_btnClearSelection_clicked();
-#if VERSION_2_6_3
-    void on_btnUnlockFlow_toggled(bool checked);
-#endif
     void on_btnConfirmSelection_clicked();
     void on_btnStartGrind_clicked();
 
@@ -185,12 +179,6 @@ private slots:
     void on_btnForward_clicked();
     void on_btnBackward_clicked();
     void on_btnOutlet_clicked();
-#if VERSION_2_6_2
-    void on_btnReleaseDiskClamp_clicked();
-    void on_btnClampDiskClamp_clicked();
-    void on_btnReleaseGrinderClamp_clicked();
-    void on_btnClampGrinderClamp_clicked();
-#endif
 
     void on_testBtn_clicked();
     void on_autoBtn_clicked();
@@ -311,9 +299,6 @@ private:
     FlowStage currentAutoFlowStage = FlowStage::IDLE;
     FlowStage currentMaunalFlowStage = FlowStage::IDLE;
 
-#if VERSION_2_6_3
-    bool m_forceFlowUnlocked = false;  // 解锁流程标志：true时跳过状态机，所有流程按钮强制可用
-#endif
     bool autoEnabled = true;   //默认为自动模式
     int currentGrindCount = 0;  // 当前已完成的打磨次数
     bool isPaused = false;  // 流程是否暂停

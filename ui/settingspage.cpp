@@ -115,17 +115,6 @@ void SettingsPage::initWidget()
     ui->alphaDegDSBox->setValue(0.0);
 #endif
 
-    ui->joint6MinPosDSBox->setRange(-360, 360);
-    ui->joint6MinPosDSBox->setDecimals(2);
-    ui->joint6MinPosDSBox->setSingleStep(0.1);
-    ui->joint6MinPosDSBox->setValue(0.0);
-
-    ui->joint6MaxPosDSBox->setRange(-360, 360);
-    ui->joint6MaxPosDSBox->setDecimals(2);
-    ui->joint6MaxPosDSBox->setSingleStep(0.1);
-    ui->joint6MaxPosDSBox->setValue(0.0);
-
-
     ui->pushButton_back->setIcon(QIcon(":/icon/icons/back.png"));
     ui->pushButton_back->setIconSize(QSize(40,40));
     ui->pushButton_back->setFixedSize(60, 60);
@@ -430,13 +419,6 @@ void SettingsPage::on_travelTcpSpeedOKBtn_clicked()
 }
 #endif
 
-void SettingsPage::on_joint6LimitsOKBtn_clicked()
-{
-    double minRad = ui->joint6MinPosDSBox->value() * PI / 180.0;
-    double maxRad = ui->joint6MaxPosDSBox->value() * PI / 180.0;
-    emit sendJoint6LimitsSig(minRad, maxRad);
-}
-
 void SettingsPage::on_startGenerateSurfacePointsBtn_clicked()
 {
     NoetherParams params;
@@ -699,7 +681,6 @@ void SettingsPage::robotConnectStatus(const bool& flag)
     ui->travelTcpSpeedOKBtn->setEnabled(flag);
     ui->alphaDegOKBtn->setEnabled(flag);
 #endif
-    ui->joint6LimitsOKBtn->setEnabled(flag);
     ui->startGenerateSurfacePointsBtn->setEnabled(flag);
     ui->startPlaneExecutBtn->setEnabled(flag);
 }

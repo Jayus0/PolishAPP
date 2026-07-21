@@ -141,43 +141,6 @@ void EiWebSocket::handEyeCalibrationPub(bool flag)
     publishTopic("/hand_eye_calibration", msg);
 }
 
-#if VERSION_2_6_2
-void EiWebSocket::modbusDigitalOutputsPub(const QVector<bool>& outputs)
-{
-    if (outputs.size() != 16) {
-        emit logMessage(QString("⚠️ Modbus DO 输出数量错误，期望 16，实际 %1").arg(outputs.size()), InfoLevel::ERROR);
-        return;
-    }
-
-    QJsonArray outputArray;
-    for (bool value : outputs) {
-        outputArray.append(value);
-    }
-
-    QJsonObject msg;
-    msg["outputs"] = outputArray;
-    publishTopic("/modbus_io_2/digital_outputs", msg);
-}
-
-void EiWebSocket::setModbusDigitalOutput(int index, bool value)
-{
-    if (index < 0 || index >= modbusDigitalOutputs_.size()) {
-        emit logMessage(QString("⚠️ Modbus DO 索引越界：%1").arg(index), InfoLevel::ERROR);
-        return;
-    }
-
-    modbusDigitalOutputs_[index] = value;
-    modbusDigitalOutputsPub(modbusDigitalOutputs_);
-}
-
-void EiWebSocket::resetModbusDigitalOutputs()
-{
-    modbusDigitalOutputs_.fill(false);
-    modbusDigitalOutputsPub(modbusDigitalOutputs_);
-}
-#endif
-
-
 void EiWebSocket::startPolishPub(bool flag)
 {
     QJsonObject msg;
@@ -462,10 +425,6 @@ void EiWebSocket::advertiseAllTopics()
     advertiseTopic("/hand_eye_calibration", "std_msgs/Bool");
     advertiseTopic("/car_motor_node/reset", "std_msgs/Bool");  // 小车归0信号
     advertiseTopic("/current_workpiece_grind", "common_msgs/workpiece_info");  // 当前工件信息
-    advertiseTopic("/joint6_limits", "std_msgs/Float64MultiArray");  // 关节6位置限制
-#if VERSION_2_6_2
-    advertiseTopic("/modbus_io_2/digital_outputs", "modbus_tcp_io/DigitalOutputs");
-#endif
 }
 
 void EiWebSocket::onError(QAbstractSocket::SocketError error)
@@ -727,16 +686,6 @@ void EiWebSocket::recvTravelTcpSpeedSlot(const double& value)
     setParam("/execution_params/travel_contact_speed", value);
 }
 #endif
-
-void EiWebSocket::recvJoint6LimitsSlot(const double& minVal, const double& maxVal)
-{
-    QJsonArray dataArray;
-    dataArray.append(minVal);
-    dataArray.append(maxVal);
-    QJsonObject msg;
-    msg["data"] = dataArray;
-    publishTopic("/joint6_limits", msg);
-}
 
 void EiWebSocket::recvDiskRadiusSlot(const float& value)
 {

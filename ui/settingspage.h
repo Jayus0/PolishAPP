@@ -31,7 +31,6 @@ signals:
     void sendGrindTcpSpeedSig(const double& value);
     void sendTravelTcpSpeedSig(const double& value);
 #endif
-    void sendJoint6LimitsSig(const double& minVal, const double& maxVal);
     void sendNoetherParamsSig(const NoetherParams& params);
     void sendDescartesParamsSig(const DescartesParams& params);
     void sendGetAllParam();
@@ -97,7 +96,6 @@ private slots:
     void on_grindTcpSpeedOKBtn_clicked();
     void on_travelTcpSpeedOKBtn_clicked();
 #endif
-    void on_joint6LimitsOKBtn_clicked();
     void on_startGenerateSurfacePointsBtn_clicked();
     void on_startPlaneExecutBtn_clicked();
     void on_fileExportBtn_clicked();

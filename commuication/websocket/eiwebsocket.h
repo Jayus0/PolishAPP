@@ -95,7 +95,6 @@ public slots:
     void recvGrindTcpSpeedSlot(const double& value);
     void recvTravelTcpSpeedSlot(const double& value);
 #endif
-    void recvJoint6LimitsSlot(const double& minVal, const double& maxVal);
     void recvGetAllParam();
     void recvNoetherParamsSlot(const NoetherParams& params);
     void recvDescartesParamsSlot(const DescartesParams& params);
@@ -142,11 +141,6 @@ public:
     void calibrationModePub(bool flag);
     void discChangePub(bool flag);
     void handEyeCalibrationPub(bool flag);
-#if VERSION_2_6_2
-    void modbusDigitalOutputsPub(const QVector<bool>& outputs);
-    void setModbusDigitalOutput(int index, bool value);
-    void resetModbusDigitalOutputs();
-#endif
 
 private:
     QWebSocket *ws_;
@@ -162,9 +156,6 @@ private:
 
     QHash<QString, QString> pendingRequests_;
     QHash<QString, QString> pendingGetRequests_;
-#if VERSION_2_6_2
-    QVector<bool> modbusDigitalOutputs_{QVector<bool>(16, false)};
-#endif
 };
 
 #endif // EIWEBSOCKET_H
