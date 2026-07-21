@@ -628,17 +628,32 @@ void DashboardPage::burningOverSlot(const bool& flag)
         }
     } else {
         // 手动模式下的原有逻辑
-        clearDisplayedFile();
-        if (flag) {
-            emit captureSig(TakePhotoType::OVERTAKE);
-            takeType = TakePhotoType::OVERTAKE;
+#if VERSION_2_6_3
+        if (!m_forceFlowUnlocked) {
+#endif
             clearDisplayedFile();
-//            showInfo("打磨完成!!!", InfoLevel::INFO);
+            if (flag) {
+                emit captureSig(TakePhotoType::OVERTAKE);
+                takeType = TakePhotoType::OVERTAKE;
+                clearDisplayedFile();
+            } else {
+                currentMaunalFlowStage = FlowStage::SELECT_REGION_DONE;
+                QMessageBox::critical(this, "错误","打磨失败，请重试");
+                currentMaunalFlowStage = FlowStage::IDLE;
+            }
+#if VERSION_2_6_3
         } else {
-            currentMaunalFlowStage = FlowStage::SELECT_REGION_DONE;
-            QMessageBox::critical(this, "错误","打磨失败，请重试");
-            currentMaunalFlowStage = FlowStage::IDLE;
+            // 解锁状态：保留 mesh 和图片，但仍触发重拍
+            if (flag) {
+                emit captureSig(TakePhotoType::OVERTAKE);
+                takeType = TakePhotoType::OVERTAKE;
+            } else {
+                currentMaunalFlowStage = FlowStage::SELECT_REGION_DONE;
+                QMessageBox::critical(this, "错误","打磨失败，请重试");
+                currentMaunalFlowStage = FlowStage::IDLE;
+            }
         }
+#endif
     }
 
     processManage();
@@ -1142,6 +1157,9 @@ void DashboardPage::showDiscChangeTipAndRestart()
     jsonfile->setPolishDuration(0);
     discChangeContinueCount = 0;
     nextDiscChangeCheckTime = 0;
+
+    // 通知机器人换盘结束
+    emit sendDiscChangeSig(false);
 
     // 重置整个自动流程状态
     resetAutoFlowState();
@@ -3162,7 +3180,8 @@ void DashboardPage::onPolishDurationTimerTick()
         if (msgBox.clickedButton() == startChangeBtn) {
             // 用户点击"开始换盘"，发送机器人归位信号，同时弹出换盘操作提示
             emit sendRobotHomingSig(true);
-            showInfo("已发送机器人归位信号", InfoLevel::INFO);
+            emit sendDiscChangeSig(true);
+            showInfo("已发送机器人归位信号，通知换盘开始", InfoLevel::INFO);
 
             // 直接弹出换盘操作提示
             showDiscChangeTipAndRestart();

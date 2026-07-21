@@ -43,6 +43,7 @@ signals:
     void sendLoginPersonIdSig(const QString& account);
     void calibrationSig();
     void sendCalibrationModeSig(bool flag);
+    void sendHandEyeCalibrationSig(bool flag);
     void sendCarMoveToZeroSig(int value);
 
 public slots:

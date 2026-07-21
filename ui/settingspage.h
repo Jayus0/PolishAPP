@@ -25,11 +25,13 @@ signals:
     void sendEdgeRemoveValueSig(const double& value);
     void sendEdgeLineRemoveValueSig(const double& value);
     void sendRotationSpeedSig(const double& value);
+    void sendAlphaDegSig(const double& value);
     void sendPolishPowerSig(const double& value);
 #if VERSION_2_6_2
     void sendGrindTcpSpeedSig(const double& value);
     void sendTravelTcpSpeedSig(const double& value);
 #endif
+    void sendJoint6LimitsSig(const double& minVal, const double& maxVal);
     void sendNoetherParamsSig(const NoetherParams& params);
     void sendDescartesParamsSig(const DescartesParams& params);
     void sendGetAllParam();
@@ -89,11 +91,13 @@ private slots:
     void on_edgeRemoveValueOKBtn_clicked();
     void on_edgeLineRemoveValueOKBtn_clicked();
     void on_rotationSpeedOKBtn_clicked();
+    void on_alphaDegOKBtn_clicked();
     void on_polishPowerOKBtn_clicked();
 #if VERSION_2_6_2
     void on_grindTcpSpeedOKBtn_clicked();
     void on_travelTcpSpeedOKBtn_clicked();
 #endif
+    void on_joint6LimitsOKBtn_clicked();
     void on_startGenerateSurfacePointsBtn_clicked();
     void on_startPlaneExecutBtn_clicked();
     void on_fileExportBtn_clicked();

@@ -84,6 +84,10 @@ void SettingsPage::initWidget()
     ui->travelTcpSpeedDSBox->setRange(0, 10);
     ui->travelTcpSpeedDSBox->setDecimals(3);
     ui->travelTcpSpeedDSBox->setSingleStep(0.001);
+
+    ui->alphaDegDSBox->setRange(0, 90);
+    ui->alphaDegDSBox->setDecimals(1);
+    ui->alphaDegDSBox->setSingleStep(0.1);
 #else
     ui->tabWidget->removeTab(ui->tabWidget->indexOf(ui->tab_tcpSpeed));
 #endif
@@ -108,7 +112,18 @@ void SettingsPage::initWidget()
 #if VERSION_2_6_2
     ui->grindTcpSpeedDSBox->setValue(0.1);
     ui->travelTcpSpeedDSBox->setValue(0.2);
+    ui->alphaDegDSBox->setValue(0.0);
 #endif
+
+    ui->joint6MinPosDSBox->setRange(-360, 360);
+    ui->joint6MinPosDSBox->setDecimals(2);
+    ui->joint6MinPosDSBox->setSingleStep(0.1);
+    ui->joint6MinPosDSBox->setValue(0.0);
+
+    ui->joint6MaxPosDSBox->setRange(-360, 360);
+    ui->joint6MaxPosDSBox->setDecimals(2);
+    ui->joint6MaxPosDSBox->setSingleStep(0.1);
+    ui->joint6MaxPosDSBox->setValue(0.0);
 
 
     ui->pushButton_back->setIcon(QIcon(":/icon/icons/back.png"));
@@ -393,6 +408,11 @@ void SettingsPage::on_rotationSpeedOKBtn_clicked()
     emit sendRotationSpeedSig(ui->rotationSpeedDSBox->value());
 }
 
+void SettingsPage::on_alphaDegOKBtn_clicked()
+{
+    emit sendAlphaDegSig(90.0 - ui->alphaDegDSBox->value());
+}
+
 void SettingsPage::on_polishPowerOKBtn_clicked()
 {
     emit sendPolishPowerSig(ui->polishPowerDSBox->value());
@@ -409,6 +429,13 @@ void SettingsPage::on_travelTcpSpeedOKBtn_clicked()
     emit sendTravelTcpSpeedSig(ui->travelTcpSpeedDSBox->value());
 }
 #endif
+
+void SettingsPage::on_joint6LimitsOKBtn_clicked()
+{
+    double minRad = ui->joint6MinPosDSBox->value() * PI / 180.0;
+    double maxRad = ui->joint6MaxPosDSBox->value() * PI / 180.0;
+    emit sendJoint6LimitsSig(minRad, maxRad);
+}
 
 void SettingsPage::on_startGenerateSurfacePointsBtn_clicked()
 {
@@ -642,6 +669,8 @@ void SettingsPage::recvGetParamResponseSlot(const QString& paramName, const QStr
         ui->edgeLineRemoveValueSBox->setValue(value.toInt());
     else if (paramName == "/grinding_speed")
         ui->rotationSpeedDSBox->setValue(value.toDouble());
+    else if (paramName == "/alpha_deg")
+        ui->alphaDegDSBox->setValue(90.0 - value.toDouble());
     else if (paramName == "/grinding_power")
         ui->polishPowerDSBox->setValue(value.toDouble());
 #if VERSION_2_6_2
@@ -668,7 +697,9 @@ void SettingsPage::robotConnectStatus(const bool& flag)
 #if VERSION_2_6_2
     ui->grindTcpSpeedOKBtn->setEnabled(flag);
     ui->travelTcpSpeedOKBtn->setEnabled(flag);
+    ui->alphaDegOKBtn->setEnabled(flag);
 #endif
+    ui->joint6LimitsOKBtn->setEnabled(flag);
     ui->startGenerateSurfacePointsBtn->setEnabled(flag);
     ui->startPlaneExecutBtn->setEnabled(flag);
 }

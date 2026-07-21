@@ -106,6 +106,7 @@ signals:
     void sendCarMotorResetSig(bool flag);  // 小车触发归0信号
     void sendCurrentWorkpieceSig(const WorkpieceInfo& info);  // 发送当前工件信息
     void requestCalibrationSig();  // 请求标定信号（需要标定时通知主窗口）
+    void sendDiscChangeSig(bool flag);  // 换盘信号（true=开始换盘，false=换盘结束）
     void sendDiameterDataSig(double diameter);  // 发送直径数据到机器人端
 #if VERSION_2_6_2
     void sendModbusDigitalOutputSig(int index, bool value);  // 发送DO输出控制信号

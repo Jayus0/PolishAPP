@@ -127,6 +127,20 @@ void EiWebSocket::calibrationModePub(bool flag)
     publishTopic("/calibration_mode", msg);
 }
 
+void EiWebSocket::discChangePub(bool flag)
+{
+    QJsonObject msg;
+    msg["data"] = flag;
+    publishTopic("/disc_change", msg);
+}
+
+void EiWebSocket::handEyeCalibrationPub(bool flag)
+{
+    QJsonObject msg;
+    msg["data"] = flag;
+    publishTopic("/hand_eye_calibration", msg);
+}
+
 #if VERSION_2_6_2
 void EiWebSocket::modbusDigitalOutputsPub(const QVector<bool>& outputs)
 {
@@ -444,8 +458,11 @@ void EiWebSocket::advertiseAllTopics()
     advertiseTopic("/rotating_motor_node/set_target_counts", "std_msgs/Float32");
     advertiseTopic("/car_motor_node/return_to_zero", "std_msgs/Int32");
     advertiseTopic("/calibration_mode", "std_msgs/Bool");
+    advertiseTopic("/disc_change", "std_msgs/Bool");
+    advertiseTopic("/hand_eye_calibration", "std_msgs/Bool");
     advertiseTopic("/car_motor_node/reset", "std_msgs/Bool");  // 小车归0信号
     advertiseTopic("/current_workpiece_grind", "common_msgs/workpiece_info");  // 当前工件信息
+    advertiseTopic("/joint6_limits", "std_msgs/Float64MultiArray");  // 关节6位置限制
 #if VERSION_2_6_2
     advertiseTopic("/modbus_io_2/digital_outputs", "modbus_tcp_io/DigitalOutputs");
 #endif
@@ -689,6 +706,11 @@ void EiWebSocket::recvRotationSpeedSlot(const double& value)
     setParam("grinding_speed", value);
 }
 
+void EiWebSocket::recvAlphaDegSlot(const double& value)
+{
+    setParam("/alpha_deg", value);
+}
+
 void EiWebSocket::recvPolishPowerSlot(const double& value)
 {
     setParam("/grinding_power", value);
@@ -705,6 +727,16 @@ void EiWebSocket::recvTravelTcpSpeedSlot(const double& value)
     setParam("/execution_params/travel_contact_speed", value);
 }
 #endif
+
+void EiWebSocket::recvJoint6LimitsSlot(const double& minVal, const double& maxVal)
+{
+    QJsonArray dataArray;
+    dataArray.append(minVal);
+    dataArray.append(maxVal);
+    QJsonObject msg;
+    msg["data"] = dataArray;
+    publishTopic("/joint6_limits", msg);
+}
 
 void EiWebSocket::recvDiskRadiusSlot(const float& value)
 {
@@ -830,6 +862,8 @@ void EiWebSocket::recvGetAllParam()
     getParam("/noether_params/crop_lines");
     QThread::msleep(100);
     getParam("/grinding_speed");
+    QThread::msleep(100);
+    getParam("/alpha_deg");
     QThread::msleep(100);
     getParam("/grinding_power");
     QThread::msleep(100);

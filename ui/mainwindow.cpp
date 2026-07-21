@@ -329,10 +329,12 @@ void MainWindow::connectSignals() {
     connect(dashboard, &DashboardPage::sendDiameterSig, &eiwb, &EiWebSocket::recvDiameterSlot, Qt::QueuedConnection);
     connect(dashboard, &DashboardPage::sendCarMotorResetSig, &eiwb, &EiWebSocket::recvCarMotorResetSlot, Qt::QueuedConnection);
     connect(dashboard, &DashboardPage::sendCurrentWorkpieceSig, &eiwb, &EiWebSocket::recvCurrentWorkpieceSlot, Qt::QueuedConnection);
+    connect(dashboard, &DashboardPage::sendDiscChangeSig, &eiwb, &EiWebSocket::discChangePub, Qt::QueuedConnection);
 #if VERSION_2_6_2
     connect(dashboard, &DashboardPage::sendModbusDigitalOutputSig, &eiwb, &EiWebSocket::setModbusDigitalOutput, Qt::QueuedConnection);
 #endif
     connect(this, &MainWindow::sendCalibrationModeSig, &eiwb, &EiWebSocket::calibrationModePub, Qt::QueuedConnection);
+    connect(this, &MainWindow::sendHandEyeCalibrationSig, &eiwb, &EiWebSocket::handEyeCalibrationPub, Qt::QueuedConnection);
 
     connect(settings, &SettingsPage::sendGetAllParam, &eiwb, &EiWebSocket::recvGetAllParam,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendMeshFileSig, &eiwb, &EiWebSocket::recvMeshFileSlot,Qt::QueuedConnection);
@@ -344,11 +346,13 @@ void MainWindow::connectSignals() {
     connect(settings, &SettingsPage::sendEdgeRemoveValueSig, &eiwb, &EiWebSocket::recvEdgeRemoveValueSlot,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendEdgeLineRemoveValueSig, &eiwb, &EiWebSocket::recvEdgeLineRemoveValueSlot,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendRotationSpeedSig, &eiwb, &EiWebSocket::recvRotationSpeedSlot,Qt::QueuedConnection);
+    connect(settings, &SettingsPage::sendAlphaDegSig, &eiwb, &EiWebSocket::recvAlphaDegSlot,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendPolishPowerSig, &eiwb, &EiWebSocket::recvPolishPowerSlot,Qt::QueuedConnection);
 #if VERSION_2_6_2
     connect(settings, &SettingsPage::sendGrindTcpSpeedSig, &eiwb, &EiWebSocket::recvGrindTcpSpeedSlot,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendTravelTcpSpeedSig, &eiwb, &EiWebSocket::recvTravelTcpSpeedSlot,Qt::QueuedConnection);
 #endif
+    connect(settings, &SettingsPage::sendJoint6LimitsSig, &eiwb, &EiWebSocket::recvJoint6LimitsSlot,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendNoetherParamsSig, &eiwb, &EiWebSocket::recvNoetherParamsSlot,Qt::QueuedConnection);
     connect(settings, &SettingsPage::sendDescartesParamsSig, &eiwb, &EiWebSocket::recvDescartesParamsSlot,Qt::QueuedConnection);
 
@@ -580,6 +584,7 @@ void MainWindow::on_calibrationBtn_clicked()
 
     // 发送标定模式开始信号 发送给机器人进入标定模式
     emit sendCalibrationModeSig(true);
+    emit sendHandEyeCalibrationSig(true);
 
     isCalib = true;
 
@@ -598,6 +603,7 @@ void MainWindow::recvCalibtationSlot(const bool& flag)
     dashboard->hideWaitingAnimation();
     // 标定结束，发送标定模式关闭信号
     emit sendCalibrationModeSig(false);
+    emit sendHandEyeCalibrationSig(false);
     dashboard->showInfo("标定模式已关闭", InfoLevel::INFO);
 
     if (flag){

@@ -89,11 +89,13 @@ public slots:
     void recvEdgeRemoveValueSlot(const double& value);
     void recvEdgeLineRemoveValueSlot(const double& value);
     void recvRotationSpeedSlot(const double& value);
+    void recvAlphaDegSlot(const double& value);
     void recvPolishPowerSlot(const double& value);
 #if VERSION_2_6_2
     void recvGrindTcpSpeedSlot(const double& value);
     void recvTravelTcpSpeedSlot(const double& value);
 #endif
+    void recvJoint6LimitsSlot(const double& minVal, const double& maxVal);
     void recvGetAllParam();
     void recvNoetherParamsSlot(const NoetherParams& params);
     void recvDescartesParamsSlot(const DescartesParams& params);
@@ -138,6 +140,8 @@ public:
     void motorRotationPub(double value);
     void returnToZeroPub(int value);
     void calibrationModePub(bool flag);
+    void discChangePub(bool flag);
+    void handEyeCalibrationPub(bool flag);
 #if VERSION_2_6_2
     void modbusDigitalOutputsPub(const QVector<bool>& outputs);
     void setModbusDigitalOutput(int index, bool value);
